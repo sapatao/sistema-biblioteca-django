@@ -1,0 +1,34 @@
+# Arquivos Python 
+*.pyc 
+__pycache__/ 
+*.so 
+*.pid 
+ 
+# Ambientes virtuais 
+.env 
+.venv 
+venv/ 
+ENV/ 
+env/ 
+ 
+# Banco de dados 
+*.sqlite3 
+*.db 
+db.sqlite3 
+ 
+# Arquivos do Django 
+media/ 
+staticfiles/ 
+ 
+# Logs 
+*.log 
+ 
+# IDE 
+.vscode/ 
+.idea/ 
+*.swp 
+*.swo 
+ 
+# Sistema 
+.DS_Store 
+Thumbs.db 

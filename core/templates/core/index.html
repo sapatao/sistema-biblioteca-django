@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Biblioteca</h2>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Principal</div>
+            <a href="#" class="menu-item">
+                <i class="fas fa-home"></i>
+                <span class="menu-text">Dashboard</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-book"></i>
+                <span class="menu-text">Livros</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-user-graduate"></i>
+                <span class="menu-text">Estudantes</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span class="menu-text">Empréstimos</span>
+            </a>
+
+            <div class="menu-category">Relatórios</div>
+            <a href="#" class="menu-item">
+                <i class="fas fa-file-pdf"></i>
+                <span class="menu-text">Relatórios PDF</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-chart-bar"></i>
+                <span class="menu-text">Estatísticas</span>
+            </a>
+
+            <div class="menu-category">Configurações</div>
+            <a href="#" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span class="menu-text">Usuários</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-database"></i>
+                <span class="menu-text">Backup</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span class="menu-text">Configurações</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="header">
+            <h1 class="page-title">Administração de Biblioteca</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Biblio+Admin&background=3498db&color=fff" alt="Usuário">
+                <span>Bibliotecária</span>
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Livros</h3>
+                    <div class="card-icon blue">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <div class="card-number">{{ total_livros }}</div>
+                <p class="card-text">Total de livros no acervo</p>
+                <button class="btn btn-primary">Ver Livros</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Estudantes</h3>
+                    <div class="card-icon green">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+                <div class="card-number">{{ total_estudantes }}</div>
+                <p class="card-text">Estudantes cadastrados</p>
+                <button class="btn btn-primary">Ver Estudantes</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Empréstimos</h3>
+                    <div class="card-icon orange">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                </div>
+                <div class="card-number">{{ emprestimos_ativos }}</div>
+                <p class="card-text">Empréstimos ativos</p>
+                <button class="btn btn-primary">Gerenciar</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Devoluções</h3>
+                    <div class="card-icon red">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                </div>
+                <div class="card-number">23</div>
+                <p class="card-text">Devoluções pendentes</p>
+                <button class="btn btn-primary">Verificar</button>
+            </div>
+        </div>
+
+        <!-- Tables Section -->
+        <div class="table-section">
+            <div class="section-header">
+                <h3 class="section-title">Últimos Empréstimos</h3>
+                <button class="btn btn-success">Novo Empréstimo</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Livro</th>
+                        <th>Estudante</th>
+                        <th>Data Empréstimo</th>
+                        <th>Data Devolução</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>O Senhor dos Anéis</td>
+                        <td>Maria Silva</td>
+                        <td>10/09/2023</td>
+                        <td>17/09/2023</td>
+                        <td><span class="status active">Ativo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dom Casmurro</td>
+                        <td>João Santos</td>
+                        <td>08/09/2023</td>
+                        <td>15/09/2023</td>
+                        <td><span class="status pending">Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>1984</td>
+                        <td>Ana Oliveira</td>
+                        <td>05/09/2023</td>
+                        <td>12/09/2023</td>
+                        <td><span class="status returned">Devolvido</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="{% static 'core/js/script.js' %}"></script>
+</body>
+</html>
